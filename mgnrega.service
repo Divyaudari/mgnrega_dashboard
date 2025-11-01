@@ -1,0 +1,13 @@
+[Unit]
+Description=Streamlit MGNREGA app
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/mgnrega_project_real_etl
+ExecStart=/usr/local/bin/streamlit run /home/ubuntu/mgnrega_project_real_etl/app.py --server.port=8501 --server.headless=true
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
